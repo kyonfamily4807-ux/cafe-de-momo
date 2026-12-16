@@ -249,3 +249,25 @@ section {
     }
     
 }
+/* Motion: button feedback and smooth screen reveals */
+.map-button,
+.contact-button {
+    box-shadow: 0 4px 12px rgba(91, 64, 51, 0.16);
+    transform-origin: center;
+    will-change: transform;
+}
+
+.map-button:focus-visible,
+.contact-button:focus-visible {
+    outline: 3px solid #d9a05b;
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}
